@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Злови подарунки — новорічна міні-гра</title>
+
+    <!-- Ті самі шрифти, що й на головній сторінці лабораторної -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="golovna">
+        <p class="pidzagolovok">Новорічна міні-гра</p>
+        <h1>Злови <span class="akcent">подарунки</span></h1>
+
+        <!-- Панель з показниками гри -->
+        <div class="panel">
+            <div class="kartka">
+                <span id="rakhunok" class="chyslo">0</span>
+                <span class="pidpys">рахунок</span>
+            </div>
+            <div class="kartka">
+                <span id="zhyttya" class="chyslo">3</span>
+                <span class="pidpys">життя</span>
+            </div>
+            <div class="kartka">
+                <span id="riven" class="chyslo">1</span>
+                <span class="pidpys">рівень</span>
+            </div>
+            <div class="kartka">
+                <span id="rekord" class="chyslo">0</span>
+                <span class="pidpys">рекорд</span>
+            </div>
+        </div>
+
+        <!-- Ігрове поле: малюємо на canvas -->
+        <div class="pole">
+            <canvas id="polotno" width="480" height="560"></canvas>
+
+            <!-- Екран-повідомлення поверх поля (старт, пауза, кінець гри) -->
+            <div id="ekran" class="ekran">
+                <p id="ekranMalyj" class="ekran-malyj">Готові?</p>
+                <h2 id="ekranZagolovok">Злови подарунки</h2>
+                <p id="ekranTekst">Ловіть подарунки та уникайте бурульок.<br>Керування: стрілки ← → або кнопки внизу.</p>
+                <button id="knopkaEkran" class="holovna-knopka">Почати гру</button>
+            </div>
+        </div>
+
+        <!-- Кнопки для телефона: рух ліворуч і праворуч -->
+        <div class="rukh">
+            <button id="knopkaLivoruch" class="knopka-rukh">◀</button>
+            <button id="knopkaPravoruch" class="knopka-rukh">▶</button>
+        </div>
+
+        <!-- Кнопки керування грою -->
+        <div class="knopky">
+            <button id="knopkaStart" class="holovna-knopka">Старт</button>
+            <button id="knopkaPauza">Пауза</button>
+            <button id="knopkaZnovu">Заново</button>
+        </div>
+
+        <p class="pidkazka">Подарунок +1 · золотий подарунок +5 · бурулька −1 життя · пауза — пробіл</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

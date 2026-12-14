@@ -1,0 +1,201 @@
+/* ===== Кольори (як на головній сторінці лабораторної) ===== */
+:root {
+    --akcent: #d4af37;          /* золото */
+    --akcent-svitlyj: #f5d77a;  /* світле золото */
+    --fon: #0b0d17;             /* темний фон */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #eae6da;
+    background: radial-gradient(ellipse at top, #1a1f35 0%, var(--fon) 60%);
+    display: flex;
+    justify-content: center;
+}
+
+.golovna {
+    width: 100%;
+    max-width: 520px;
+    padding: 30px 16px 30px;
+    text-align: center;
+}
+
+.pidzagolovok {
+    margin: 0 0 6px;
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--akcent);
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(30px, 7vw, 46px);
+}
+
+.akcent {
+    font-style: italic;
+    color: var(--akcent-svitlyj);
+    text-shadow: 0 0 25px var(--akcent);
+}
+
+/* ===== Панель показників ===== */
+.panel {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.kartka {
+    flex: 1;
+    padding: 10px 4px;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.chyslo {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    color: var(--akcent-svitlyj);
+}
+
+.pidpys {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9a96a8;
+}
+
+/* ===== Ігрове поле ===== */
+.pole {
+    position: relative;
+    border: 1px solid var(--akcent);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.15);
+}
+
+canvas {
+    display: block;
+    width: 100%;          /* полотно підлаштовується під ширину екрана */
+    height: auto;
+    touch-action: none;   /* щоб при русі пальцем сторінка не прокручувалась */
+}
+
+/* Повідомлення поверх поля */
+.ekran {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 6, 12, 0.82);
+}
+
+.ekran h2 {
+    margin: 6px 0 14px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    color: var(--akcent-svitlyj);
+}
+
+.ekran p {
+    margin: 0 0 20px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #c9c5d6;
+}
+
+.ekran .ekran-malyj {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--akcent);
+}
+
+/* Клас, який ховає повідомлення */
+.skhovanyj {
+    display: none;
+}
+
+/* ===== Кнопки ===== */
+.knopky,
+.rukh {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 24px;
+    color: var(--akcent-svitlyj);
+    background: transparent;
+    border: 1px solid var(--akcent);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+button:hover {
+    background: var(--akcent);
+    color: var(--fon);
+}
+
+.holovna-knopka {
+    background: var(--akcent);
+    color: var(--fon);
+}
+
+/* Кнопки руху потрібні тільки на телефоні */
+.rukh {
+    display: none;
+}
+
+.knopka-rukh {
+    flex: 1;
+    font-size: 22px;
+    padding: 14px;
+    user-select: none;
+}
+
+.pidkazka {
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 300;
+    color: #8f8b9e;
+}
+
+/* ===== Телефон ===== */
+@media (max-width: 600px) {
+    .rukh {
+        display: flex;
+    }
+    .chyslo {
+        font-size: 22px;
+    }
+    .pidpys {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+    .ekran h2 {
+        font-size: 28px;
+    }
+}
